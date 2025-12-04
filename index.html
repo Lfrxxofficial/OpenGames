@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenGames — Free Games</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>OPENGAMES — FREE GAMES</header>
+<div class="container" id="game-list"></div>
+<footer>© 2025 OpenGames — All games are free</footer>
+<script>
+const games = [
+  {
+    name: "Pixel Runner",
+    versions: ["1.0.0", "1.1.0", "2.0.0"],
+    filePrefix: "PixelRunner",
+    page: "PixelRunner.html",
+    maker: "PixelSoft",
+    makerPage: "PixelSoft.html"
+  }
+];
+
+const container = document.getElementById("game-list");
+
+games.forEach(game => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  let versionList = "";
+  game.versions.forEach(v => {
+    versionList += `<a class='btn' href='/files/${game.filePrefix}-${v}.zip'>Download ${v}</a>`;
+  });
+
+  card.innerHTML = `
+    <h2>${game.name}</h2>
+    <p>Creator: <a href="/makers/${game.makerPage}">${game.maker}</a></p>
+    <p><strong>Available Versions:</strong></p>
+    ${versionList}
+    <br><br>
+    <a class="btn" href="/games/${game.page}">Game Page</a>
+  `;
+
+  container.appendChild(card);
+});
+</script>
+</body>
+</html>
